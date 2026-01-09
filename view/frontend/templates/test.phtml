@@ -1,0 +1,12 @@
+<?php
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$context = $objectManager->get(\Arthur\Strategy\Model\Validator\ValidatorContext::class);
+
+$cpf = '111.444.777-35';
+$cnpj = '45.723.174/0001-10';
+
+$context->setStrategy($objectManager->get(\Arthur\Strategy\Model\Validator\CpfStrategy::class));
+echo 'CPF válido: ' . ($context->validate($cpf) ? 'sim' : 'não') . '<br>';
+
+$context->setStrategy($objectManager->get(\Arthur\Strategy\Model\Validator\CnpjStrategy::class));
+echo 'CNPJ válido: ' . ($context->validate($cnpj) ? 'sim' : 'não');
